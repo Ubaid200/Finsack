@@ -12,11 +12,10 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html.dark {
+  color-scheme: dark;
+  --background: #000000;
+  --foreground: #f8fafc;
 }
 
 @keyframes marquee {
@@ -59,4 +58,106 @@ body {
 
 .marquee-track:hover {
   animation-play-state: paused;
+}
+
+html.dark .bg-white {
+  background-color: #0b0f17;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/70 {
+  background-color: #090d14;
+}
+
+html.dark .bg-slate-100,
+html.dark .bg-gray-100 {
+  background-color: #131b29;
+}
+
+html.dark .bg-blue-50,
+html.dark .bg-blue-50\/70 {
+  background-color: #0e1d36;
+}
+
+html.dark .bg-emerald-50 {
+  background-color: #0b241d;
+}
+
+html.dark .bg-violet-50 {
+  background-color: #1b1333;
+}
+
+html.dark .bg-amber-50 {
+  background-color: #261b08;
+}
+
+html.dark .text-slate-900,
+html.dark .text-gray-900 {
+  color: #f8fafc;
+}
+
+html.dark .text-slate-800 {
+  color: #e2e8f0;
+}
+
+html.dark .text-slate-700,
+html.dark .text-gray-700 {
+  color: #cbd5e1;
+}
+
+html.dark .text-slate-600,
+html.dark .text-slate-500,
+html.dark .text-gray-500 {
+  color: #94a3b8;
+}
+
+html.dark .text-blue-600,
+html.dark .text-blue-700 {
+  color: #60a5fa;
+}
+
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-300 {
+  border-color: #1e293b;
+}
+
+html.dark .border-blue-100 {
+  border-color: #1e3a8a;
+}
+
+html.dark .border-emerald-100 {
+  border-color: #065f46;
+}
+
+html.dark .border-violet-100 {
+  border-color: #4c1d95;
+}
+
+html.dark .border-amber-100 {
+  border-color: #78350f;
+}
+
+html.dark .divide-slate-200 > :not(:last-child) {
+  border-color: #1e293b;
+}
+
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-slate-200:hover,
+html.dark .hover\:bg-slate-50:hover {
+  background-color: #1e293b;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-color: #334155;
+}
+
+html.dark .marquee-track {
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  padding-block: 0.5rem;
 }

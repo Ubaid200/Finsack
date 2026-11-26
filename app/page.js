@@ -2,6 +2,9 @@ import Link from "next/link";
 import LoanCard from "./components/LoanCard";
 import LoanClickCard from "./components/LoanClickCard";
 import Marquee from "./components/Marquee";
+import HeroTypingText from "./components/HeroTypingText";
+import RevealUp from "./components/RevealUp";
+import PeopleAlsoSearch from "./components/PeopleAlsoSearch";
 import Image from "next/image";
 
 export default function Home() {
@@ -41,12 +44,7 @@ export default function Home() {
 
         <div className="relative z-10 mx-auto w-full max-w-7xl py-28">
           <div className="max-w-xl text-left text-white">
-            <p className="mb-4 inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-1 text-sm font-medium tracking-wide text-blue-100 backdrop-blur-sm">
-              Smart financial growth
-            </p>
-            <h1 className="text-4xl font-black leading-tight md:text-6xl">
-              Build wealth with clarity.
-            </h1>
+            <HeroTypingText />
             <p className="mt-6 text-lg text-slate-200 md:text-xl">
               Personalized financial planning, investment guidance, and expert support to help your future move forward with confidence.
             </p>
@@ -92,7 +90,7 @@ export default function Home() {
 
       <section className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 md:grid-cols-2 md:gap-16">
 
-        <div className="text-left">
+        <RevealUp className="text-left">
           <h2 className="mb-5  text-3xl font-black tracking-tight text-slate-900">
             Why Choose FinSack?
           </h2>
@@ -103,7 +101,7 @@ export default function Home() {
             Looking to invest or start your investment journey? FinSack also provides access to <strong>multiple Demat Account options, Mutual Funds, and Fixed Deposits (FDs)</strong> from various providers. Instead of visiting different websites and platforms, you can simply choose the product you need, apply through FinSack, and get access to multiple financial options through a simple and convenient process.</p>
 
 
-        </div>
+        </RevealUp>
         <div className="flex justify-center md:justify-end">
           <Image
             src="/house.png"
@@ -137,6 +135,7 @@ export default function Home() {
           </p>
         </div>
       </section>
+      <PeopleAlsoSearch />
     </main>
   )
 }

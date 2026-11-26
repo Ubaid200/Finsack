@@ -4,15 +4,18 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
+import ThemeToggle from './ThemeToggle'
 
 function Navbar() {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [productsOpen, setProductsOpen] = useState(false)
   const [loanOpen, setLoanOpen] = useState(false)
+  const [insuranceOpen, setInsuranceOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false)
   const [mobileLoanOpen, setMobileLoanOpen] = useState(false)
+  const [mobileInsuranceOpen, setMobileInsuranceOpen] = useState(false)
   const productsMenuRef = useRef(null)
   const solidNav = scrolled || pathname !== '/'
 
@@ -34,12 +37,14 @@ function Navbar() {
       if (!productsMenuRef.current?.contains(event.target)) {
         setProductsOpen(false)
         setLoanOpen(false)
+        setInsuranceOpen(false)
       }
     }
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setProductsOpen(false)
         setLoanOpen(false)
+        setInsuranceOpen(false)
       }
     }
 
@@ -60,6 +65,7 @@ function Navbar() {
         setMobileMenuOpen(false)
         setMobileProductsOpen(false)
         setMobileLoanOpen(false)
+        setMobileInsuranceOpen(false)
       }
     }
 
@@ -71,6 +77,7 @@ function Navbar() {
     setMobileMenuOpen(false)
     setMobileProductsOpen(false)
     setMobileLoanOpen(false)
+    setMobileInsuranceOpen(false)
   }
 
   return (
@@ -94,7 +101,7 @@ function Navbar() {
             />
           </Link>
 
-          <div className="hidden items-center gap-6 lg:flex">
+          <div className="hidden items-center gap-4 lg:flex xl:gap-6">
             <div className="relative" ref={productsMenuRef}>
               <button
                 type="button"
@@ -103,8 +110,9 @@ function Navbar() {
                 onClick={() => {
                   setProductsOpen((open) => !open)
                   setLoanOpen(false)
+                  setInsuranceOpen(false)
                 }}
-                className={`flex items-center gap-1 text-md font-medium transition ${solidNav ? 'text-slate-800 hover:text-blue-600' : 'text-white hover:text-blue-200'
+                className={`flex items-center gap-1 whitespace-nowrap text-sm font-medium transition xl:text-base ${solidNav ? 'text-slate-800 hover:text-blue-600' : 'text-white hover:text-blue-200'
                   }`}
               >
                 Products
@@ -116,7 +124,10 @@ function Navbar() {
                     type="button"
                     aria-expanded={loanOpen}
                     aria-haspopup="true"
-                    onClick={() => setLoanOpen((open) => !open)}
+                    onClick={() => {
+                      setLoanOpen((open) => !open)
+                      setInsuranceOpen(false)
+                    }}
                     className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-slate-700 transition hover:bg-slate-100 hover:text-blue-600"
                   >
                     Loan
@@ -195,16 +206,56 @@ function Navbar() {
                 >
                   Demate Account
                 </Link>
-                <Link
-                  href="https://crm.oneandro.com/customer-service?d=c29mdF9jb2RlPVJLTUFITVUzMjU5NDg1NiZ0b2tlbl9rZXk9OTJwczlxbXEmbG9naW5faWQ9MzI1OTQ4JnNoYXJlX2xlYWRfdHlwZT0xJnV0bV9zb3VyY2U9c2hhcmVfbGluaw%3D%3D"
-                  onClick={() => {
-                    setProductsOpen(false)
-                    setLoanOpen(false)
-                  }}
-                  className="rounded-lg px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100 hover:text-blue-600"
-                >
-                  Insurance
-                </Link>
+                <div className="group/insurance relative">
+                  <button
+                    type="button"
+                    aria-expanded={insuranceOpen}
+                    aria-haspopup="true"
+                    onClick={() => {
+                      setInsuranceOpen((open) => !open)
+                      setLoanOpen(false)
+                    }}
+                    className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-slate-700 transition hover:bg-slate-100 hover:text-blue-600"
+                  >
+                    Insurance
+                    <span aria-hidden="true">›</span>
+                  </button>
+                  <div className={`absolute left-full top-0 ml-2 w-48 flex-col rounded-xl border border-slate-200 bg-white p-2 shadow-lg ${insuranceOpen ? 'flex' : 'hidden'}`}>
+                    <Link
+                      href="/insurance/vehicle"
+                      onClick={() => {
+                        setProductsOpen(false)
+                        setLoanOpen(false)
+                        setInsuranceOpen(false)
+                      }}
+                      className="rounded-lg px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100 hover:text-blue-600"
+                    >
+                      Vehicle Insurance
+                    </Link>
+                    <Link
+                      href="/insurance/life"
+                      onClick={() => {
+                        setProductsOpen(false)
+                        setLoanOpen(false)
+                        setInsuranceOpen(false)
+                      }}
+                      className="rounded-lg px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100 hover:text-blue-600"
+                    >
+                      Life Insurance
+                    </Link>
+                    <Link
+                      href="/insurance/health"
+                      onClick={() => {
+                        setProductsOpen(false)
+                        setLoanOpen(false)
+                        setInsuranceOpen(false)
+                      }}
+                      className="rounded-lg px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100 hover:text-blue-600"
+                    >
+                      Health Insurance
+                    </Link>
+                  </div>
+                </div>
                 <Link
                   href="/product/investment"
                   onClick={() => {
@@ -230,47 +281,67 @@ function Navbar() {
 
             <Link
               href="/cibil-score"
-              className={`text-md font-medium transition ${solidNav ? 'text-slate-800 hover:text-blue-600' : 'text-white hover:text-blue-200'
+              className={`whitespace-nowrap text-sm font-medium transition xl:text-base ${solidNav ? 'text-slate-800 hover:text-blue-600' : 'text-white hover:text-blue-200'
                 }`}
             >
               Cibil Score
             </Link>
             <Link
               href="/emi-calculator"
-              className={`text-md font-medium transition ${solidNav ? 'text-slate-800 hover:text-blue-600' : 'text-white hover:text-blue-200'
+              className={`whitespace-nowrap text-sm font-medium transition xl:text-base ${solidNav ? 'text-slate-800 hover:text-blue-600' : 'text-white hover:text-blue-200'
                 }`}
             >
               EMI Calculator
             </Link>
+            <Link
+              href="/loan-eligibility-calculator"
+              className={`whitespace-nowrap text-sm font-medium transition xl:text-base ${solidNav ? 'text-slate-800 hover:text-blue-600' : 'text-white hover:text-blue-200'
+                }`}
+            >
+              Loan Eligibility Calculator
+            </Link>
+            <Link
+              href="/interest-rate-calculator"
+              className={`whitespace-nowrap text-sm font-medium transition xl:text-base ${solidNav ? 'text-slate-800 hover:text-blue-600' : 'text-white hover:text-blue-200'
+                }`}
+            >
+              Interest Rate Calculator
+            </Link>
           </div>
         </div>
 
-        <Link
-          href="https://crm.oneandro.com/customer-service?d=c29mdF9jb2RlPVJLTUFITVUzMjU5NDg1NiZ0b2tlbl9rZXk9OTJwczlxbXEmbG9naW5faWQ9MzI1OTQ4JnNoYXJlX2xlYWRfdHlwZT0xJnV0bV9zb3VyY2U9c2hhcmVfbGluaw%3D%3D"
-          className={`hidden items-center rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition lg:inline-flex ${solidNav
-            ? 'bg-blue-600 text-white hover:bg-blue-700'
-            : 'bg-blue-500 text-white shadow-blue-900/30 hover:bg-blue-400'
-            }`}
-        >
-          Apply Now
-        </Link>
+        <div className="hidden items-center gap-3 lg:flex">
+          <ThemeToggle solidNav={solidNav} />
+          <Link
+            href="https://crm.oneandro.com/customer-service?d=c29mdF9jb2RlPVJLTUFITVUzMjU5NDg1NiZ0b2tlbl9rZXk9OTJwczlxbXEmbG9naW5faWQ9MzI1OTQ4JnNoYXJlX2xlYWRfdHlwZT0xJnV0bV9zb3VyY2U9c2hhcmVfbGluaw%3D%3D"
+            className={`inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition ${solidNav
+              ? 'bg-blue-600 text-white hover:bg-blue-700'
+              : 'bg-blue-500 text-white shadow-blue-900/30 hover:bg-blue-400'
+              }`}
+          >
+            Apply Now
+          </Link>
+        </div>
 
-        <button
-          type="button"
-          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={mobileMenuOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setMobileMenuOpen((open) => !open)}
-          className={`inline-flex h-11 w-11 items-center justify-center rounded-lg transition lg:hidden ${solidNav ? 'text-slate-800 hover:bg-slate-100' : 'text-white hover:bg-white/10'
-            }`}
-        >
-          <span className="sr-only">{mobileMenuOpen ? 'Close menu' : 'Open menu'}</span>
-          <span className="flex w-6 flex-col gap-1.5" aria-hidden="true">
-            <span className={`h-0.5 w-full rounded bg-current transition ${mobileMenuOpen ? 'translate-y-2 rotate-45' : ''}`} />
-            <span className={`h-0.5 w-full rounded bg-current transition ${mobileMenuOpen ? 'opacity-0' : ''}`} />
-            <span className={`h-0.5 w-full rounded bg-current transition ${mobileMenuOpen ? '-translate-y-2 -rotate-45' : ''}`} />
-          </span>
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggle solidNav={solidNav} />
+          <button
+            type="button"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            className={`inline-flex h-11 w-11 items-center justify-center rounded-lg transition ${solidNav ? 'text-slate-800 hover:bg-slate-100' : 'text-white hover:bg-white/10'
+              }`}
+          >
+            <span className="sr-only">{mobileMenuOpen ? 'Close menu' : 'Open menu'}</span>
+            <span className="flex w-6 flex-col gap-1.5" aria-hidden="true">
+              <span className={`h-0.5 w-full rounded bg-current transition ${mobileMenuOpen ? 'translate-y-2 rotate-45' : ''}`} />
+              <span className={`h-0.5 w-full rounded bg-current transition ${mobileMenuOpen ? 'opacity-0' : ''}`} />
+              <span className={`h-0.5 w-full rounded bg-current transition ${mobileMenuOpen ? '-translate-y-2 -rotate-45' : ''}`} />
+            </span>
+          </button>
+        </div>
       </div>
 
       <div
@@ -284,6 +355,7 @@ function Navbar() {
             onClick={() => {
               setMobileProductsOpen((open) => !open)
               setMobileLoanOpen(false)
+              setMobileInsuranceOpen(false)
             }}
             className="flex min-h-11 items-center justify-between rounded-lg px-3 py-2 text-left font-medium text-slate-800 hover:bg-slate-100"
           >
@@ -312,13 +384,30 @@ function Navbar() {
               )}
               <Link href="/product/credit-card" onClick={closeMobileMenu} className="min-h-11 rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100">Credit Card</Link>
               <Link href="/product/demate" onClick={closeMobileMenu} className="min-h-11 rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100">Demate Account</Link>
-              <Link href="https://crm.oneandro.com/customer-service?d=c29mdF9jb2RlPVJLTUFITVUzMjU5NDg1NiZ0b2tlbl9rZXk9OTJwczlxbXEmbG9naW5faWQ9MzI1OTQ4JnNoYXJlX2xlYWRfdHlwZT0xJnV0bV9zb3VyY2U9c2hhcmVfbGluaw%3D%3D" onClick={closeMobileMenu} className="min-h-11 rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100">Insurance</Link>
+              <button
+                type="button"
+                aria-expanded={mobileInsuranceOpen}
+                onClick={() => setMobileInsuranceOpen((open) => !open)}
+                className="flex min-h-11 items-center justify-between rounded-lg px-3 py-2 text-left text-slate-700 hover:bg-slate-100"
+              >
+                Insurance
+                <span aria-hidden="true">{mobileInsuranceOpen ? '−' : '+'}</span>
+              </button>
+              {mobileInsuranceOpen && (
+                <div className="flex flex-col border-l border-slate-200 pl-3">
+                  <Link href="/insurance/vehicle" onClick={closeMobileMenu} className="min-h-11 rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100">Vehicle Insurance</Link>
+                  <Link href="/insurance/life" onClick={closeMobileMenu} className="min-h-11 rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100">Life Insurance</Link>
+                  <Link href="/insurance/health" onClick={closeMobileMenu} className="min-h-11 rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100">Health Insurance</Link>
+                </div>
+              )}
               <Link href="/product/investment" onClick={closeMobileMenu} className="min-h-11 rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100">Invesment</Link>
               <Link href="/product/bank-account" onClick={closeMobileMenu} className="min-h-11 rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100">Bank Account</Link>
             </div>
           )}
           <Link href="/cibil-score" onClick={closeMobileMenu} className="min-h-11 rounded-lg px-3 py-2 font-medium text-slate-800 hover:bg-slate-100">Cibil Score</Link>
           <Link href="/emi-calculator" onClick={closeMobileMenu} className="min-h-11 rounded-lg px-3 py-2 font-medium text-slate-800 hover:bg-slate-100">EMI Calculator</Link>
+          <Link href="/loan-eligibility-calculator" onClick={closeMobileMenu} className="min-h-11 rounded-lg px-3 py-2 font-medium text-slate-800 hover:bg-slate-100">Loan Eligibility Calculator</Link>
+          <Link href="/interest-rate-calculator" onClick={closeMobileMenu} className="min-h-11 rounded-lg px-3 py-2 font-medium text-slate-800 hover:bg-slate-100">Interest Rate Calculator</Link>
           <Link
             href="https://crm.oneandro.com/customer-service?d=c29mdF9jb2RlPVJLTUFITVUzMjU5NDg1NiZ0b2tlbl9rZXk9OTJwczlxbXEmbG9naW5faWQ9MzI1OTQ4JnNoYXJlX2xlYWRfdHlwZT0xJnV0bV9zb3VyY2U9c2hhcmVfbGluaw%3D%3D"
             onClick={closeMobileMenu}

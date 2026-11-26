@@ -11,10 +11,22 @@ export const metadata = {
     icon: "/logos.svg",
   },
 };
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem('theme');
+    var isDark = saved === 'dark';
+    document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+  } catch (e) {}
+})();
+`;
+
 export default function RootLayout({ children }) {
   return (
-     <html lang="en">
+     <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen flex flex-col">
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <Navbar />
 
         <main className="flex-1">
