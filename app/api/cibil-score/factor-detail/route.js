@@ -1,3 +1,4 @@
+import https from 'node:https'
 import { getDatabase } from '@/lib/mongodb'
 
 export const runtime = 'nodejs'
@@ -26,6 +27,46 @@ async function getFallbackTokens(leadId) {
   }
 }
 
+function fetchFactorHttp1(targetUrl, token) {
+  return new Promise((resolve, reject) => {
+    const headers = {
+      Accept: 'application/json',
+      'User-Agent': 'FinSack/1.0',
+    }
+    if (token) {
+      headers.Authorization = `Bearer ${token}`
+    }
+
+    const req = https.request(
+      targetUrl,
+      {
+        method: 'GET',
+        headers,
+        timeout: 15000,
+      },
+      (res) => {
+        let body = ''
+        res.on('data', (chunk) => {
+          body += chunk
+        })
+        res.on('end', () => {
+          resolve({
+            status: res.statusCode || 502,
+            ok: (res.statusCode || 0) >= 200 && (res.statusCode || 0) < 300,
+            text: body,
+          })
+        })
+      }
+    )
+
+    req.on('timeout', () => {
+      req.destroy(new Error('Upstream request timed out'))
+    })
+    req.on('error', reject)
+    req.end()
+  })
+}
+
 export async function POST(request) {
   let body
   try {
@@ -49,34 +90,18 @@ export async function POST(request) {
 
   try {
     const targetUrl = `${ONEANDRO_DETAIL_URL}/${encodeURIComponent(factorName)}/${encodeURIComponent(String(leadId))}`
-    const headers = {
-      Accept: 'application/json',
-    }
-    if (accessToken) {
-      headers.Authorization = `Bearer ${accessToken}`
-    }
-
-    let upstreamRes = await fetch(targetUrl, {
-      method: 'GET',
-      headers,
-    })
+    let upstreamRes = await fetchFactorHttp1(targetUrl, accessToken)
 
     if (upstreamRes.status === 401) {
       const fallbackTokens = await getFallbackTokens(leadId)
       for (const fallbackToken of fallbackTokens) {
         if (fallbackToken === accessToken) continue
-        upstreamRes = await fetch(targetUrl, {
-          method: 'GET',
-          headers: {
-            Accept: 'application/json',
-            Authorization: `Bearer ${fallbackToken}`,
-          },
-        })
+        upstreamRes = await fetchFactorHttp1(targetUrl, fallbackToken)
         if (upstreamRes.status !== 401) break
       }
     }
 
-    const rawText = await upstreamRes.text()
+    const rawText = upstreamRes.text || ''
     let data = {}
     try {
       data = rawText ? JSON.parse(rawText) : {}
@@ -85,6 +110,7 @@ export async function POST(request) {
     }
 
     if (!upstreamRes.ok || data?.status === false) {
+      const textSnippet = rawText.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140)
       return Response.json(
         {
           error:
@@ -92,7 +118,7 @@ export async function POST(request) {
             data?.error ||
             (upstreamRes.status === 401
               ? 'Your CIBIL session has expired. Please re-verify your CIBIL score.'
-              : `Unable to fetch factor details right now (HTTP ${upstreamRes.status}).`),
+              : `Unable to fetch factor details right now (HTTP ${upstreamRes.status}${textSnippet ? `: ${textSnippet}` : ''}).`),
         },
         { status: upstreamRes.ok ? 400 : upstreamRes.status }
       )
