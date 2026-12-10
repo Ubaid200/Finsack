@@ -6,17 +6,23 @@ const ONEANDRO_DETAIL_URL =
   'https://prodcrmapi.oneandro.com/lead/equifaxDetail'
 const FACTOR_REGEX = /^[A-Za-z0-9_-]{2,40}$/
 
-async function getFallbackToken(leadId) {
-  if (!process.env.MONGODB_URI || !leadId) return ''
+async function getFallbackTokens(leadId) {
+  if (!process.env.MONGODB_URI || !leadId) return []
   try {
     const db = await getDatabase()
     const numericId = Number(leadId)
+    const idCandidates = Number.isFinite(numericId)
+      ? [numericId, String(leadId)]
+      : [String(leadId)]
     const doc = await db.collection('cibil_score_requests').findOne({
-      leadId: Number.isFinite(numericId) ? numericId : leadId,
+      leadId: { $in: idCandidates },
     })
-    return doc?.crmResponse?.refresh_token || doc?.crmResponse?.access_token || ''
+    return [
+      doc?.crmResponse?.refresh_token,
+      doc?.crmResponse?.access_token,
+    ].filter((token, idx, arr) => typeof token === 'string' && token.trim() && arr.indexOf(token) === idx)
   } catch {
-    return ''
+    return []
   }
 }
 
@@ -56,8 +62,9 @@ export async function POST(request) {
     })
 
     if (upstreamRes.status === 401) {
-      const fallbackToken = await getFallbackToken(leadId)
-      if (fallbackToken && fallbackToken !== accessToken) {
+      const fallbackTokens = await getFallbackTokens(leadId)
+      for (const fallbackToken of fallbackTokens) {
+        if (fallbackToken === accessToken) continue
         upstreamRes = await fetch(targetUrl, {
           method: 'GET',
           headers: {
@@ -65,6 +72,7 @@ export async function POST(request) {
             Authorization: `Bearer ${fallbackToken}`,
           },
         })
+        if (upstreamRes.status !== 401) break
       }
     }
 
@@ -82,7 +90,9 @@ export async function POST(request) {
           error:
             data?.message ||
             data?.error ||
-            'Unable to fetch factor details right now.',
+            (upstreamRes.status === 401
+              ? 'Your CIBIL session has expired. Please re-verify your CIBIL score.'
+              : `Unable to fetch factor details right now (HTTP ${upstreamRes.status}).`),
         },
         { status: upstreamRes.ok ? 400 : upstreamRes.status }
       )

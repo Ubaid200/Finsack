@@ -243,7 +243,10 @@ function CibilScorePopup() {
 
       setLeadSession({
         leadId: data?.leadId || null,
-        accessToken: data?.crmResponse?.access_token || '',
+        accessToken:
+          data?.crmResponse?.refresh_token ||
+          data?.crmResponse?.access_token ||
+          '',
       })
       setOtp('')
       setOtpVerified(false)
