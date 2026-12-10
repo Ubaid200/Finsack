@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import CibilScorePopup from './CibilScorePopup'
 
 export const metadata = {
   title: 'CIBIL Score: Meaning, Ranges & How to Improve | FinSack',
@@ -33,17 +33,7 @@ export const metadata = {
 function CibilScore() {
   return (
     <main className="mx-auto max-w-5xl px-6 pb-16 pt-28">
-      <header className="text-center">
-        <h1 className="text-3xl font-black tracking-tight text-slate-900 md:text-4xl">
-          CIBIL Score
-        </h1>
-        <Link
-          href="https://crm.oneandro.com/short/XKFkEv"
-          className="mt-6 inline-flex rounded-full bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
-        >
-          Check CIBIL Scores
-        </Link>
-      </header>
+      <CibilScorePopup />
 
       <section id="what-is-cibil-score" className="scroll-mt-28 pt-14">
         <h2 className="text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">

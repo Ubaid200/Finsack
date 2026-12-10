@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import ThemeToggle from './ThemeToggle'
+import LoginPopup from './LoginPopup'
 
 function Navbar() {
   const pathname = usePathname()
@@ -16,7 +17,11 @@ function Navbar() {
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false)
   const [mobileLoanOpen, setMobileLoanOpen] = useState(false)
   const [mobileInsuranceOpen, setMobileInsuranceOpen] = useState(false)
+  const [loginOpen, setLoginOpen] = useState(false)
+  const [user, setUser] = useState(null)
+  const [userMenuOpen, setUserMenuOpen] = useState(false)
   const productsMenuRef = useRef(null)
+  const userMenuRef = useRef(null)
   const solidNav = scrolled || pathname !== '/'
 
   useEffect(() => {
@@ -73,6 +78,65 @@ function Navbar() {
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [mobileMenuOpen])
 
+  useEffect(() => {
+    let active = true
+    fetch('/api/auth/me')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data?.authenticated && data?.user) {
+          setUser(data.user)
+        }
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!userMenuOpen) return
+
+    const handlePointerDown = (event) => {
+      if (!userMenuRef.current?.contains(event.target)) {
+        setUserMenuOpen(false)
+      }
+    }
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setUserMenuOpen(false)
+      }
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [userMenuOpen])
+
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' })
+    } catch {
+      // Clear client state even if request fails
+    }
+    setUser(null)
+    setUserMenuOpen(false)
+    closeMobileMenu()
+    window.dispatchEvent(new Event('auth-change'))
+  }
+
+  const getFirstName = (nameValue, emailValue) => {
+    const raw = (nameValue || emailValue || 'U').trim()
+    return raw.split(/\s+/)[0] || raw
+  }
+
+  const getAvatarLetter = (nameValue, emailValue) => {
+    return getFirstName(nameValue, emailValue).charAt(0).toUpperCase()
+  }
+
   const closeMobileMenu = () => {
     setMobileMenuOpen(false)
     setMobileProductsOpen(false)
@@ -81,6 +145,7 @@ function Navbar() {
   }
 
   return (
+    <>
     <nav
       className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${solidNav ? 'bg-white shadow-md border-b border-slate-200' : 'bg-transparent'
         }`}
@@ -312,15 +377,62 @@ function Navbar() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <ThemeToggle solidNav={solidNav} />
-          <Link
-            href="https://crm.oneandro.com/customer-service?d=c29mdF9jb2RlPVJLTUFITVUzMjU5NDg1NiZ0b2tlbl9rZXk9OTJwczlxbXEmbG9naW5faWQ9MzI1OTQ4JnNoYXJlX2xlYWRfdHlwZT0xJnV0bV9zb3VyY2U9c2hhcmVfbGluaw%3D%3D"
-            className={`inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition ${solidNav
-              ? 'bg-blue-600 text-white hover:bg-blue-700'
-              : 'bg-blue-500 text-white shadow-blue-900/30 hover:bg-blue-400'
-              }`}
-          >
-            Apply Now
-          </Link>
+          {user ? (
+            <div className="relative" ref={userMenuRef}>
+              <button
+                type="button"
+                aria-expanded={userMenuOpen}
+                aria-haspopup="true"
+                onClick={() => setUserMenuOpen((open) => !open)}
+                className={`flex cursor-pointer items-center gap-2.5 rounded-full border px-2.5 py-1.5 transition ${
+                  solidNav
+                    ? 'border-slate-200 bg-slate-50 text-slate-900 hover:bg-slate-100'
+                    : 'border-white/25 bg-white/10 text-white hover:bg-white/20'
+                }`}
+              >
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white">
+                  {getAvatarLetter(user.name, user.email)}
+                </span>
+                <span className="max-w-[140px] truncate text-sm font-semibold">
+                  {user.name}
+                </span>
+                <span aria-hidden="true" className="pr-1 text-xs">
+                  ▾
+                </span>
+              </button>
+
+              {userMenuOpen && (
+                <div className="absolute right-0 top-full z-20 mt-2 w-56 rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
+                  <div className="border-b border-slate-100 px-3 py-2">
+                    <p className="truncate text-sm font-semibold text-slate-900">
+                      {user.name}
+                    </p>
+                    <p className="truncate text-xs text-slate-500">
+                      {user.email}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="mt-1 flex w-full cursor-pointer items-center rounded-lg px-3 py-2 text-left text-sm font-medium text-red-600 transition hover:bg-slate-100"
+                  >
+                    Logout
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setLoginOpen(true)}
+              className={`inline-flex cursor-pointer items-center rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition ${solidNav
+                ? 'bg-blue-600 text-white hover:bg-blue-700'
+                : 'bg-blue-500 text-white shadow-blue-900/30 hover:bg-blue-400'
+                }`}
+            >
+              Login
+            </button>
+          )}
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
@@ -408,16 +520,53 @@ function Navbar() {
           <Link href="/emi-calculator" onClick={closeMobileMenu} className="min-h-11 rounded-lg px-3 py-2 font-medium text-slate-800 hover:bg-slate-100">EMI Calculator</Link>
           <Link href="/loan-eligibility-calculator" onClick={closeMobileMenu} className="min-h-11 rounded-lg px-3 py-2 font-medium text-slate-800 hover:bg-slate-100">Loan Eligibility Calculator</Link>
           <Link href="/interest-rate-calculator" onClick={closeMobileMenu} className="min-h-11 rounded-lg px-3 py-2 font-medium text-slate-800 hover:bg-slate-100">Interest Rate Calculator</Link>
-          <Link
-            href="https://crm.oneandro.com/customer-service?d=c29mdF9jb2RlPVJLTUFITVUzMjU5NDg1NiZ0b2tlbl9rZXk9OTJwczlxbXEmbG9naW5faWQ9MzI1OTQ4JnNoYXJlX2xlYWRfdHlwZT0xJnV0bV9zb3VyY2U9c2hhcmVfbGluaw%3D%3D"
-            onClick={closeMobileMenu}
-            className="mt-2 inline-flex min-h-11 items-center justify-center rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-blue-700"
-          >
-            Apply Now
-          </Link>
+          {user ? (
+            <div className="mt-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white">
+                  {getAvatarLetter(user.name, user.email)}
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-slate-900">
+                    {user.name}
+                  </p>
+                  <p className="truncate text-xs text-slate-500">
+                    {user.email}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="mt-3 flex min-h-10 w-full cursor-pointer items-center justify-center rounded-full border border-red-200 bg-white px-4 py-2 text-sm font-semibold text-red-600 transition hover:bg-slate-100"
+              >
+                Logout
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                closeMobileMenu()
+                setLoginOpen(true)
+              }}
+              className="mt-2 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-blue-700"
+            >
+              Login
+            </button>
+          )}
         </div>
       </div>
     </nav>
+    <LoginPopup
+      isOpen={loginOpen}
+      onClose={() => setLoginOpen(false)}
+      onLoginSuccess={(loggedInUser) => {
+        setUser(loggedInUser)
+        window.dispatchEvent(new Event('auth-change'))
+      }}
+    />
+    </>
   )
 }
 

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="640" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <linearGradient id="cardShadowGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#1E3A8A" flood-opacity="0.12"/>
+    </filter>
+    <filter id="pillShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="640" height="420" rx="28" fill="url(#bgGrad)"/>
+  <circle cx="560" cy="70" r="90" fill="#BFDBFE" fill-opacity="0.45"/>
+  <circle cx="80" cy="360" r="110" fill="#93C5FD" fill-opacity="0.25"/>
+
+  <!-- Main Credit Score Card -->
+  <g filter="url(#softShadow)">
+    <rect x="88" y="48" width="464" height="324" rx="24" fill="url(#cardShadowGrad)" stroke="#E2E8F0" stroke-width="1.5"/>
+  </g>
+
+  <!-- Card Top Header -->
+  <text x="124" y="92" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="1.2" fill="#64748B">
+    CREDIT HEALTH OVERVIEW
+  </text>
+  <rect x="424" y="72" width="96" height="28" rx="14" fill="#DCFCE7"/>
+  <text x="472" y="90" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#15803D">
+    EXCELLENT
+  </text>
+
+  <!-- Semicircular Gauge Arcs (center 320, 245, radius 125) -->
+  <!-- Background Track -->
+  <path d="M 195 245 A 125 125 0 0 1 445 245" stroke="#E2E8F0" stroke-width="22" stroke-linecap="round"/>
+
+  <!-- Segment 1: Red (180deg to 138deg) -->
+  <path d="M 195 245 A 125 125 0 0 1 227 161" stroke="#EF4444" stroke-width="22" stroke-linecap="round"/>
+  <!-- Segment 2: Orange/Amber (132deg to 93deg) -->
+  <path d="M 236 152 A 125 125 0 0 1 313 120" stroke="#F59E0B" stroke-width="22" stroke-linecap="round"/>
+  <!-- Segment 3: Lime/Teal (87deg to 48deg) -->
+  <path d="M 327 120 A 125 125 0 0 1 404 152" stroke="#3B82F6" stroke-width="22" stroke-linecap="round"/>
+  <!-- Segment 4: Emerald Green (42deg to 0deg) -->
+  <path d="M 413 161 A 125 125 0 0 1 445 245" stroke="#10B981" stroke-width="22" stroke-linecap="round"/>
+
+  <!-- Needle pointing into Excellent green zone (~26deg) -->
+  <g transform="translate(320, 245)">
+    <line x1="0" y1="0" x2="84" y2="-46" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="10" fill="#0F172A"/>
+    <circle cx="0" cy="0" r="4.5" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Gauge Min / Max Labels -->
+  <text x="195" y="274" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#64748B">
+    300
+  </text>
+  <text x="445" y="274" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#64748B">
+    900
+  </text>
+
+  <!-- Score Readout -->
+  <text x="320" y="314" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="800" fill="#0F172A">
+    785
+  </text>
+  <text x="320" y="340" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#475569">
+    Indicative CIBIL Score Band
+  </text>
+
+  <!-- Floating Left Badge -->
+  <g filter="url(#pillShadow)">
+    <rect x="28" y="128" width="164" height="54" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="54" cy="155" r="14" fill="#DBEAFE"/>
+    <path d="M 48 155 L 52.5 159.5 L 61 151" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="76" y="151" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#0F172A">
+      On-Time EMIs
+    </text>
+    <text x="76" y="167" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748B">
+      100% Track Record
+    </text>
+  </g>
+
+  <!-- Floating Right Badge -->
+  <g filter="url(#pillShadow)">
+    <rect x="448" y="286" width="166" height="54" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <circle cx="474" cy="313" r="14" fill="#DCFCE7"/>
+    <path d="M 474 304 L 481 307.5 V 313 C 481 317.5 478 320.8 474 322 C 470 320.8 467 317.5 467 313 V 307.5 L 474 304 Z" fill="#16A34A"/>
+    <text x="496" y="309" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#0F172A">
+      Loan Ready
+    </text>
+    <text x="496" y="325" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748B">
+      Higher Approval Odds
+    </text>
+  </g>
+</svg>
