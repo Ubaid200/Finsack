@@ -293,7 +293,8 @@ function CibilScorePopup() {
       }
 
       const scoreData = data?.equifaxResponse?.data || null
-      if (scoreData?.score !== undefined) {
+      const numericScore = Number(scoreData?.score)
+      if (Number.isFinite(numericScore) && numericScore >= 300) {
         setRegisteredScore(scoreData)
         setCibilResult(scoreData)
         setOtpVerified(false)
@@ -468,7 +469,7 @@ function CibilScorePopup() {
 
             {otpVerified ? (
               <div className="mt-6 space-y-5">
-                {cibilResult?.score !== undefined ? (
+                {Number(cibilResult?.score) >= 300 ? (
                   <CibilScoreDashboard
                     result={cibilResult}
                     leadId={leadSession.leadId}
@@ -478,15 +479,37 @@ function CibilScorePopup() {
                     compact
                   />
                 ) : (
-                  <div className="rounded-xl border border-blue-100 bg-blue-50 p-6 text-center">
-                    <p className="text-lg font-bold text-slate-900">
-                      OTP Verified Successfully
-                    </p>
-                    <p className="mt-2 text-sm leading-6 text-slate-700">
-                      Thank you, {formData.firstName.trim()}{' '}
-                      {formData.lastName.trim()}. Your CIBIL score request has
-                      been verified.
-                    </p>
+                  <div className="space-y-4">
+                    <div className="rounded-xl border border-blue-100 bg-blue-50 p-5 text-center [html.dark_&]:border-blue-900/60 [html.dark_&]:bg-blue-950/40">
+                      <p className="text-lg font-bold text-slate-900 [html.dark_&]:text-white">
+                        No CIBIL Score Found Yet
+                      </p>
+                      <p className="mt-1.5 text-sm leading-6 text-slate-700 [html.dark_&]:text-slate-300">
+                        Thank you, {formData.firstName.trim()}{' '}
+                        {formData.lastName.trim()}. Abhi aapke PAN par koi active CIBIL score history nahi mili hai.
+                      </p>
+                    </div>
+
+                    <div className="rounded-2xl border border-emerald-200 bg-linear-to-br from-emerald-50 via-white to-teal-50 p-6 text-center shadow-xs [html.dark_&]:border-emerald-800/60 [html.dark_&]:from-emerald-950/40 [html.dark_&]:via-slate-900 [html.dark_&]:to-slate-900">
+                      <span className="inline-flex rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-800 [html.dark_&]:bg-emerald-950 [html.dark_&]:text-emerald-300">
+                        Start Building Credit Today
+                      </span>
+                      <h3 className="mt-3 text-lg font-black text-slate-900 sm:text-xl [html.dark_&]:text-white">
+                        Build Your CIBIL Score with Only ₹2,000 Deposit &amp; Get a Secured Credit Card
+                      </h3>
+                      <p className="mt-2 text-sm text-slate-600 [html.dark_&]:text-slate-300">
+                        Sirf ₹2,000 ki Fixed Deposit (FD) se instant FD-backed Secured Credit Card lein, time par bill pay karein, aur 3–6 mahine me apna CIBIL score generate karein.
+                      </p>
+                      <div className="mt-5 flex flex-wrap justify-center gap-3">
+                        <a
+                          href="/product/credit-card#unsecured-credit-cards"
+                          className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+                        >
+                          Apply for Secured Credit Card
+                          <span aria-hidden="true">→</span>
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 )}
 

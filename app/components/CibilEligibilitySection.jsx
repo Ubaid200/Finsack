@@ -214,6 +214,24 @@ export default function CibilEligibilitySection({ scoreData = null }) {
               </div>
             ))}
           </div>
+
+          <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-emerald-300/80 bg-white p-5 shadow-xs sm:flex-row sm:items-center [html.dark_&]:border-emerald-800/60 [html.dark_&]:bg-slate-900">
+            <div>
+              <p className="text-base font-extrabold text-slate-900 [html.dark_&]:text-white">
+                Build Your CIBIL Score with Only ₹2,000 Deposit &amp; Get a Secured Credit Card
+              </p>
+              <p className="mt-1 text-xs text-slate-600 [html.dark_&]:text-slate-300">
+                No credit history required • Instant FD-backed approval • Earn FD interest while building your score
+              </p>
+            </div>
+            <Link
+              href="/product/credit-card#unsecured-credit-cards"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+            >
+              Apply Now
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       )}
     </section>
