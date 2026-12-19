@@ -27,29 +27,29 @@ const duplicatedLogos = [...logos, ...logos,...logos]; // Duplicate the logos to
 
 export default function PartnerMarquee() {
   return (
-    <div className="mt-8 min-[820px]:mt-10 ">
-      <div className="relative w-[80%] overflow-hidden mx-auto">
+    <div className="mt-8 min-[820px]:mt-10">
+      <div className="relative mx-auto w-[90%] max-w-6xl overflow-hidden">
         <div
-          className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-20 bg-gradient-to-r from-white to-transparent min-[820px]:w-28 min-[1024px]:w-36"
-          style={{ background: "linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%)" }}
+          className="marquee-fade-left pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-20 min-[820px]:w-28 min-[1024px]:w-36"
+          style={{ background: "linear-gradient(to right, rgba(248,250,252,1) 0%, rgba(248,250,252,0) 100%)" }}
         />
         <div
-          className="pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-20 bg-gradient-to-l from-white to-transparent min-[820px]:w-28 min-[1024px]:w-36"
-          style={{ background: "linear-gradient(to left, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%)" }}
+          className="marquee-fade-right pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-20 min-[820px]:w-28 min-[1024px]:w-36"
+          style={{ background: "linear-gradient(to left, rgba(248,250,252,1) 0%, rgba(248,250,252,0) 100%)" }}
         />
 
-        <div className="marquee-track flex w-max" aria-label="Partner logos carousel">
+        <div className="marquee-track flex w-max items-center py-2" aria-label="Partner logos carousel">
           {duplicatedLogos.map((logo, index) => (
             <div
               key={`${logo.name}-${index}`}
-              className="mx-3 flex flex-shrink-0 items-center justify-center px-3 py-2 min-[820px]:mx-4 min-[1024px]:mx-5"
+              className="mx-3 flex flex-shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-white px-5 py-3 shadow-xs min-[820px]:mx-4"
             >
               <Image
                 src={logo.url}
                 alt={logo.name}
                 width={120}
                 height={72}
-                className="h-7 w-auto object-contain min-[820px]:h-8 min-[1024px]:h-9"
+                className="h-7 w-auto object-contain min-[820px]:h-8"
                 priority={index < 2}
               />
             </div>

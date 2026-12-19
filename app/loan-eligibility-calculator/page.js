@@ -25,7 +25,34 @@ export const metadata = {
   },
 }
 
-export default function LoanEligibilityCalculatorPage() {
+async function fetchCategoryProducts(categoryId) {
+  try {
+    const res = await fetch(
+      `https://leadapi.banksathi.com/api/leadapi/getProductByCategory?productCategoryId=${categoryId}`,
+      {
+        method: 'GET',
+        headers: {
+          H: 'ZXhpTFpEWk5SYVZaREQ5V29lS1FEdUNMWEVOU0psVnpTc0xiZVExT1ZWRT0=',
+        },
+        next: { revalidate: 3600 },
+      }
+    )
+    if (!res.ok) return []
+    const json = await res.json()
+    return Array.isArray(json?.data?.catProducts?.cardData)
+      ? json.data.catProducts.cardData
+      : []
+  } catch {
+    return []
+  }
+}
+
+export default async function LoanEligibilityCalculatorPage() {
+  const [personalLoanProducts, creditCardProducts] = await Promise.all([
+    fetchCategoryProducts(4),
+    fetchCategoryProducts(3),
+  ])
+
   return (
     <main className="mx-auto max-w-5xl px-6 pb-16 pt-28">
       <header className="text-center">
@@ -39,7 +66,10 @@ export default function LoanEligibilityCalculatorPage() {
         </p>
       </header>
 
-      <LoanEligibilityTool />
+      <LoanEligibilityTool
+        personalLoanProducts={personalLoanProducts}
+        creditCardProducts={creditCardProducts}
+      />
 
       <section className="pt-12">
         <h2 className="text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">

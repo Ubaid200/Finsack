@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
+import CibilEligibilitySection from '../components/CibilEligibilitySection'
 import CibilScoreDashboard from './CibilScoreDashboard'
 
 const INITIAL_FORM = {
@@ -394,40 +395,44 @@ function CibilScorePopup() {
               {error}
             </p>
           )}
+          <CibilEligibilitySection scoreData={registeredScore} />
         </div>
       ) : (
-        <header className="grid items-center gap-10 rounded-3xl border border-slate-200 bg-slate-50 p-6 md:grid-cols-2 md:p-10">
-          <div className="text-center md:text-left">
-            <p className="text-sm font-semibold uppercase tracking-widest text-blue-600">
-              Credit Health
-            </p>
-            <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-900 md:text-4xl">
-              CIBIL Score
-            </h1>
-            <p className="mt-4 leading-7 text-slate-700">
-              Check where your credit profile stands, understand CIBIL score
-              ranges, and unlock better loan &amp; credit card approval odds.
-            </p>
-            <button
-              type="button"
-              onClick={handleOpen}
-              className="mt-6 inline-flex cursor-pointer rounded-full bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
-            >
-              Check CIBIL Scores
-            </button>
-          </div>
+        <>
+          <header className="grid items-center gap-10 rounded-3xl border border-slate-200 bg-slate-50 p-6 md:grid-cols-2 md:p-10">
+            <div className="text-center md:text-left">
+              <p className="text-sm font-semibold uppercase tracking-widest text-blue-600">
+                Credit Health
+              </p>
+              <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-900 md:text-4xl">
+                CIBIL Score
+              </h1>
+              <p className="mt-4 leading-7 text-slate-700">
+                Check where your credit profile stands, understand CIBIL score
+                ranges, and unlock better loan &amp; credit card approval odds.
+              </p>
+              <button
+                type="button"
+                onClick={handleOpen}
+                className="mt-6 inline-flex cursor-pointer rounded-full bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
+              >
+                Check CIBIL Scores
+              </button>
+            </div>
 
-          <div className="flex justify-center">
-            <Image
-              src="/cibil-score-banner.svg"
-              alt="CIBIL Score gauge meter showing an excellent credit score"
-              width={640}
-              height={420}
-              priority
-              className="h-auto w-full max-w-md rounded-2xl object-contain"
-            />
-          </div>
-        </header>
+            <div className="flex justify-center">
+              <Image
+                src="/cibil-score-banner.svg"
+                alt="CIBIL Score gauge meter showing an excellent credit score"
+                width={640}
+                height={420}
+                priority
+                className="h-auto w-full max-w-md rounded-2xl object-contain"
+              />
+            </div>
+          </header>
+          <CibilEligibilitySection scoreData={null} />
+        </>
       )}
 
       {isOpen && (

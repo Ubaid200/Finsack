@@ -103,6 +103,15 @@ export async function GET(request) {
         leadId: record.leadId,
         mobileNo: record.mobileNo,
         accessToken,
+        profile: {
+          firstName: record.firstName || '',
+          lastName: record.lastName || '',
+          dob: record.dob || '',
+          city: record.city || '',
+          state: record.state || '',
+          pinCode: record.pinCode || '',
+          gender: record.gender || '',
+        },
         equifaxResponse: finalEquifax,
       },
       { status: 200 }

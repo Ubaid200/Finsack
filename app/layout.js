@@ -1,7 +1,14 @@
 
+import { Plus_Jakarta_Sans } from "next/font/google";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import "./globals.css";
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
 
 
 export const metadata = {
@@ -24,8 +31,8 @@ const themeInitScript = `
 
 export default function RootLayout({ children }) {
   return (
-     <html lang="en" suppressHydrationWarning>
-      <body className="min-h-screen flex flex-col">
+     <html lang="en" className={plusJakarta.variable} suppressHydrationWarning>
+      <body className="min-h-screen flex flex-col font-sans antialiased bg-white text-slate-900 selection:bg-blue-600 selection:text-white">
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <Navbar />
 

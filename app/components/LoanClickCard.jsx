@@ -56,42 +56,53 @@ const loanProducts = [
 
 export default function LoanClickCard() {
   return (
-    <section className="mx-auto my-5 w-full max-w-5xl">
+    <section className="mx-auto my-6 w-full max-w-7xl px-6 py-10">
+      <div className="mb-10 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+        <div>
+          <span className="inline-flex items-center rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-blue-700 [html.dark_&]:bg-blue-950/60 [html.dark_&]:text-blue-300">
+            Explore Marketplace
+          </span>
+          <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 md:text-4xl [html.dark_&]:text-white">
+            Financial Products
+          </h2>
+        </div>
+        <p className="max-w-md text-sm text-slate-600 md:text-right [html.dark_&]:text-slate-400">
+          Compare loans, credit cards, demat accounts, and insurance from India&apos;s top banks &amp; NBFCs.
+        </p>
+      </div>
 
-      <h1 className="mb-6 text-start text-3xl font-black tracking-tight text-slate-900 md:text-4xl">
-        Loan Products
-      </h1>
-
-      <div className="grid grid-cols-1 justify-items-center gap-5 min-[600px]:grid-cols-3">
-        {loanProducts.map((product, index) => (
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        {loanProducts.map((product) => (
           <Link
             key={product.title}
             href={product.href}
             aria-label={product.title}
-            className={`w-full max-w-[280px] ${index === loanProducts.length - 1 && loanProducts.length % 3 === 1
-              ? "min-[600px]:col-start-2"
-              : ""
-              }`}
+            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-400/70 hover:shadow-xl [html.dark_&]:border-slate-800 [html.dark_&]:bg-slate-900/90 [html.dark_&]:hover:border-blue-500/60"
           >
-            <div className="group overflow-hidden rounded-xl bg-gray-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-
-              <div className="flex h-28 items-center justify-center">
+            <div className="flex flex-col items-center text-center">
+              <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-slate-50 p-3.5 ring-1 ring-slate-200/70 transition-transform duration-300 group-hover:scale-105 group-hover:bg-blue-50/70 [html.dark_&]:bg-slate-800/80 [html.dark_&]:ring-slate-700">
                 <img
                   src={product.image}
                   alt={product.title}
-                  width={80}
-                  height={80}
+                  width={64}
+                  height={64}
                   loading="lazy"
-                  className="h-20 w-20 object-contain"
+                  className="h-14 w-14 object-contain"
                 />
               </div>
 
-              <div className="p-5 text-center">
-                <h3 className="text-lg font-semibold text-gray-900">
-                  {product.title}
-                </h3>
-              </div>
+              <h3 className="mt-4 text-base font-bold tracking-tight text-slate-900 [html.dark_&]:text-slate-100">
+                {product.title}
+              </h3>
+            </div>
 
+            <div className="mt-5 flex justify-center">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-semibold text-slate-900 shadow-xs transition-all group-hover:border-blue-500/60 group-hover:shadow-sm [html.dark_&]:border-slate-700! [html.dark_&]:bg-black! [html.dark_&]:text-white!">
+                Apply
+                <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">
+                  →
+                </span>
+              </span>
             </div>
           </Link>
         ))}
